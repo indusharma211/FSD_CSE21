@@ -32,6 +32,21 @@ app.get('/health', (req, res) => {
   });
 });
 
+app.post('/add-student', async (req, res) => {
+  try {
+    const student = new Student({
+      name: req.body.name,
+      email: req.body.email,
+      rollno: req.body.rollno
+    });
+
+    await student.save();
+    res.status(201).send('Student saved successfully!');
+  } catch (err) {
+    res.status(500).send('Error saving student');
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
