@@ -43,4 +43,26 @@ router.get('/:id', async (req, res) => {
   }
 });
 
+// CREATE
+router.post('/', async (req, res, next) => {
+  const { errors, value } = validateNote(req.body);
+  if (errors.length > 0) {
+    return res.status(400).json({ message: errors[0], errors });
+  }
+
+  if (!fs.existsSync(path.join(FILES_DIR, value.fileName))) {
+    return res.status(400).json({ message: 'Selected PDF file does not exist on the server' });
+  }
+
+  try {
+    const note = await Note.create(value);
+    res.status(201).json(note);
+  } catch (err) {
+    if (err.name === 'ValidationError') {
+      return res.status(400).json({ message: err.message });
+    }
+    next(err);
+  }
+});
+
 module.exports = router;
