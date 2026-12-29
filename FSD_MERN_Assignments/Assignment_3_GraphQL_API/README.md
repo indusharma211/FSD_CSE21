@@ -36,3 +36,61 @@ npm install express@4 graphql@15 express-graphql@0.12
 ```
 
 The pinned major versions are used to match the classroom example and avoid compatibility issues between `express-graphql` and newer GraphQL releases.
+
+## Run the server
+
+```bash
+npm install
+npm start
+```
+
+Open <http://localhost:4000/graphql> in a browser to use GraphiQL.
+
+## Example queries
+
+```graphql
+{ hello }
+```
+
+```graphql
+{
+  students {
+    id
+    name
+    course
+  }
+}
+```
+
+```graphql
+{
+  student(id: "1") {
+    name
+    course
+  }
+}
+```
+
+## Mutation extension
+
+The optional extension adds a student to the in-memory array:
+
+```graphql
+mutation {
+  addStudent(name: "Kabir", course: "ECE") {
+    id
+    name
+    course
+  }
+}
+```
+
+The full collection of example operations is available in [`queries.graphql`](./queries.graphql).
+
+## Tests
+
+```bash
+npm test
+```
+
+The test suite uses Node's built-in test runner and executes GraphQL queries directly against the schema and resolvers, so MongoDB does not need to be running.
