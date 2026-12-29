@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="card">
+      <header class="card-header">
+        <span class="eyebrow">Assignment 1</span>
+        <h1>Student Registration Form</h1>
+        <p>Enter the student details below to save a new record in MongoDB.</p>
+      </header>
+
+      <form action="/add-student" method="POST" class="registration-form">
+        <div class="field">
+          <label for="name">Name</label>
+          <input
+            id="name"
+            type="text"
+            name="name"
+            placeholder="e.g. Aarav Sharma"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            placeholder="e.g. aarav@example.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="rollno">Roll Number</label>
+          <input
+            id="rollno"
+            type="number"
+            name="rollno"
+            placeholder="e.g. 101"
+            min="1"
+            step="1"
+            required
+          >
+        </div>
+
+        <button type="submit" class="submit-button">Save Student</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
