@@ -23,4 +23,17 @@ router.get('/', async (req, res, next) => {
   }
 });
 
+// READ ONE
+router.get('/:id', async (req, res) => {
+  try {
+    const student = await Student.findById(req.params.id);
+    if (!student) {
+      return res.status(404).json({ message: 'Student not found' });
+    }
+    res.json(student);
+  } catch (err) {
+    res.status(400).json({ message: 'Invalid student ID' });
+  }
+});
+
 module.exports = router;
