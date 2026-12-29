@@ -29,6 +29,18 @@ test('matches title, category, description and file name', () => {
   assert.equal(filterNotes(notes, 'react-notes.pdf')[0].title, 'React Notes');
 });
 
+test('filters by selected category', () => {
+  assert.deepEqual(
+    filterNotes(notes, '', 'Backend').map(note => note.fileName),
+    ['FSD-Node.pdf']
+  );
+});
+
+test('combines category and search filters', () => {
+  assert.equal(filterNotes(notes, 'express', 'Backend').length, 1);
+  assert.equal(filterNotes(notes, 'react', 'Backend').length, 0);
+});
+
 test('returns an empty array when nothing matches', () => {
   assert.deepEqual(filterNotes(notes, 'python'), []);
 });

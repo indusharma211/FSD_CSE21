@@ -1,15 +1,17 @@
-export function filterNotes(notes, searchTerm) {
+export function filterNotes(notes, searchTerm, category = 'All') {
   const query = searchTerm.trim().toLowerCase();
+  const activeCategory = category || 'All';
 
-  if (!query) {
-    return notes;
-  }
+  return notes.filter(note => {
+    const matchesCategory = activeCategory === 'All' || note.category === activeCategory;
+    if (!matchesCategory) return false;
 
-  return notes.filter(note =>
-    [note.title, note.category, note.description, note.fileName]
+    if (!query) return true;
+
+    return [note.title, note.category, note.description, note.fileName]
       .filter(Boolean)
       .join(' ')
       .toLowerCase()
-      .includes(query)
-  );
+      .includes(query);
+  });
 }
