@@ -165,7 +165,7 @@ Add screenshots of the running dashboard and API responses here for your college
 
 ## Live deployment
 
-The React frontend is deployed automatically to GitHub Pages by the workflow at [`.github/workflows/deploy-assignment-5.yml`](../../../.github/workflows/deploy-assignment-5.yml).
+The React frontend is deployed automatically to GitHub Pages by the workflow at [`.github/workflows/deploy-assignment-5.yml`](../../.github/workflows/deploy-assignment-5.yml).
 
 **Live URL:** <https://indusharma211.github.io/FSD_CSE21/>
 
