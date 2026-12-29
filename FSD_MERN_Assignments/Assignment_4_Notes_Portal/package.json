@@ -1,0 +1,22 @@
+{
+  "name": "assignment-4-notes-portal-backend",
+  "version": "1.0.0",
+  "description": "Express backend for the FSD Notes Portal with PDF download support",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js"
+  },
+  "keywords": [
+    "express",
+    "notes-portal",
+    "file-download"
+  ],
+  "author": "Indu Sharma",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}
