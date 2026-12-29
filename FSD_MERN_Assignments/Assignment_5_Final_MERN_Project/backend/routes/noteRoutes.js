@@ -30,4 +30,17 @@ router.get('/', async (req, res, next) => {
   }
 });
 
+// READ ONE
+router.get('/:id', async (req, res) => {
+  try {
+    const note = await Note.findById(req.params.id);
+    if (!note) {
+      return res.status(404).json({ message: 'Note not found' });
+    }
+    res.json(note);
+  } catch (err) {
+    res.status(400).json({ message: 'Invalid note ID' });
+  }
+});
+
 module.exports = router;
