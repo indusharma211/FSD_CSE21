@@ -13,4 +13,14 @@ router.post('/', async (req, res) => {
   }
 });
 
+// READ ALL
+router.get('/', async (req, res, next) => {
+  try {
+    const students = await Student.find().sort({ createdAt: -1 });
+    res.json(students);
+  } catch (err) {
+    next(err);
+  }
+});
+
 module.exports = router;
