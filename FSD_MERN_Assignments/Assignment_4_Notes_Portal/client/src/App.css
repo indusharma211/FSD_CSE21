@@ -1,0 +1,11 @@
+.portal-shell {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
