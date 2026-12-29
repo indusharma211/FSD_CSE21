@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --test tests",
+    "test": "node --test tests/graphql.test.js",
     "check": "node --check server.js && node --check schema/schema.js && node --check resolvers/studentResolvers.js"
   },
   "keywords": [
