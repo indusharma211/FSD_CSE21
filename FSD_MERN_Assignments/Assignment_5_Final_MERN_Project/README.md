@@ -57,3 +57,140 @@ Assignment_5_Final_MERN_Project/
       index.css
     tests/filterNotes.test.js
 ```
+
+## Getting started
+
+### 1. Start MongoDB
+
+Run MongoDB locally on `mongodb://127.0.0.1:27017`, or provide a MongoDB Atlas connection string in `backend/.env`.
+
+### 2. Run the backend
+
+```bash
+cd backend
+npm install
+cp .env.example .env
+npm start
+```
+
+The API starts at <http://localhost:5000>. If the `notes` collection is empty, the server automatically inserts three sample note records that match the bundled PDF files.
+
+To reset the sample data manually:
+
+```bash
+npm run seed
+```
+
+`backend/.env`:
+
+```env
+PORT=5000
+MONGODB_URI=mongodb://127.0.0.1:27017/CampusNotesHub
+```
+
+### 3. Run the frontend
+
+Open a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Vite starts the app at <http://localhost:5173>. The client uses `http://localhost:5000` by default. To point it at another API, create `frontend/.env`:
+
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+## API details
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/health` | API health check |
+| GET | `/api/notes` | List notes, newest first |
+| GET | `/api/notes?search=react` | Search title, category, description, or file name |
+| GET | `/api/notes/:id` | Get one note |
+| POST | `/api/notes` | Create a note record |
+| DELETE | `/api/notes/:id` | Delete a note record |
+| GET | `/files/:file` | Download a bundled PDF |
+
+### Create note request
+
+```json
+{
+  "title": "Express Routing Cheatsheet",
+  "category": "Backend",
+  "description": "Route parameters, routers, and middleware order.",
+  "fileName": "FSD-Node.pdf"
+}
+```
+
+The backend validates the payload, rejects path traversal in `fileName`, and verifies that the selected PDF exists in `backend/files/` before creating the MongoDB document.
+
+### Response codes
+
+| Situation | Status |
+| --- | --- |
+| Note created | `201` |
+| Note or PDF not found | `404` |
+| Validation error or missing PDF | `400` |
+| Unexpected server error | `500` |
+
+## Tests and build checks
+
+```bash
+# Backend validation tests
+cd backend
+npm test
+
+# Frontend filter tests
+cd frontend
+npm test
+
+# Production frontend build
+cd frontend
+npm run build
+```
+
+## Screenshots
+
+Add screenshots of the running dashboard and API responses here for your college submission. Suggested captures:
+
+1. Notes dashboard with the search box and note cards.
+2. Add-note form after creating a record.
+3. MongoDB collection showing the saved notes.
+4. Postman or Thunder Client request/response for `POST /api/notes`.
+
+## Deployment
+
+The project is deployment-ready but has not been hosted from this local environment.
+
+To deploy:
+
+1. Deploy `backend/` to Render, Railway, or another Node host.
+   - Build command: `npm install`
+   - Start command: `npm start`
+   - Environment variables: `MONGODB_URI`, `PORT`
+2. Deploy `frontend/` to Vercel or Netlify.
+   - Build command: `npm run build`
+   - Output directory: `dist`
+   - Environment variable: `VITE_API_URL=<your deployed backend URL>`
+3. Add the live frontend URL and backend API URL to this README before final submission.
+
+## Submission links
+
+- **GitHub repository:** <https://github.com/indusharma211/FSD_CSE21>
+- **Project path:** `FSD_MERN_Assignments/Assignment_5_Final_MERN_Project`
+- **Live deployment:** _Add the deployed frontend URL here after hosting._
+
+## Evaluation checklist
+
+| Criteria | Evidence |
+| --- | --- |
+| MERN implementation | React frontend, Express/Node backend, MongoDB through Mongoose |
+| Functionality | List, search, create, delete notes and download PDFs |
+| Deployment | Deployment steps documented; live URL to be added after hosting |
+| GitHub | Complete source code and meaningful commit history in this repository |
+| README | Project details, setup, API, tests, and submission links documented |
