@@ -12,6 +12,10 @@ const schema = buildSchema(`
     students: [Student]
     student(id: ID!): Student
   }
+
+  type Mutation {
+    addStudent(name: String!, course: String!): Student
+  }
 `);
 
 module.exports = schema;
