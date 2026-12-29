@@ -1,0 +1,25 @@
+{
+  "name": "assignment-3-graphql-api",
+  "version": "1.0.0",
+  "description": "Basic GraphQL student API using Express, graphql and express-graphql",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests",
+    "check": "node --check server.js && node --check schema/schema.js && node --check resolvers/studentResolvers.js"
+  },
+  "keywords": [
+    "graphql",
+    "express",
+    "express-graphql",
+    "students"
+  ],
+  "author": "Indu Sharma",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.22.3",
+    "express-graphql": "^0.12.0",
+    "graphql": "^15.12.0"
+  }
+}
