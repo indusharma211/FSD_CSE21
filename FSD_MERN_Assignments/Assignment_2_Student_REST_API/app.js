@@ -11,4 +11,13 @@ app.get('/health', (req, res) => {
 
 app.use('/students', studentRoutes);
 
+app.use((req, res) => {
+  res.status(404).json({ message: `Route not found: ${req.method} ${req.originalUrl}` });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(err.status || 500).json({ message: err.message || 'Internal server error' });
+});
+
 module.exports = app;
