@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const fs = require('fs/promises');
 const path = require('path');
 
 const app = express();
@@ -10,6 +11,20 @@ app.use(cors());
 
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', service: 'notes-portal' });
+});
+
+app.get('/api/notes', async (req, res) => {
+  try {
+    const entries = await fs.readdir(FILES_DIR, { withFileTypes: true });
+    const notes = entries
+      .filter(entry => entry.isFile() && entry.name.toLowerCase().endsWith('.pdf'))
+      .map(entry => entry.name)
+      .sort((a, b) => a.localeCompare(b));
+
+    res.json({ notes });
+  } catch (err) {
+    res.status(500).json({ message: 'Unable to read notes directory' });
+  }
 });
 
 app.get('/files/:file', (req, res) => {
