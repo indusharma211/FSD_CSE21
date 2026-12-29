@@ -1,0 +1,33 @@
+@baseUrl = http://localhost:5000
+
+### Health check
+GET {{baseUrl}}/health
+
+### Create a student
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "name": "Aarav Sharma",
+  "email": "aarav@example.com",
+  "rollno": 101
+}
+
+### Get all students
+GET {{baseUrl}}/students
+
+### Get one student (replace the id)
+GET {{baseUrl}}/students/REPLACE_WITH_STUDENT_ID
+
+### Update a student (replace the id)
+PUT {{baseUrl}}/students/REPLACE_WITH_STUDENT_ID
+Content-Type: application/json
+
+{
+  "name": "Aarav Sharma",
+  "email": "aarav.sharma@example.com",
+  "rollno": 102
+}
+
+### Delete a student (replace the id)
+DELETE {{baseUrl}}/students/REPLACE_WITH_STUDENT_ID
