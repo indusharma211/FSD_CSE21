@@ -1,0 +1,23 @@
+{
+  "name": "assignment-2-student-rest-api",
+  "version": "1.0.0",
+  "description": "RESTful CRUD API for student records using Express, MongoDB and Mongoose",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check app.js && node --check routes/studentRoutes.js"
+  },
+  "keywords": [
+    "express",
+    "rest-api",
+    "mongoose",
+    "crud"
+  ],
+  "author": "Indu Sharma",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.14.1"
+  }
+}
