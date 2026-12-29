@@ -1,6 +1,18 @@
 # FSD_CSE21
 
-This repository contains my FSD coursework and the complete MERN stack assignment workbook under [`FSD_MERN_Assignments`](./FSD_MERN_Assignments).
+This repository contains my FSD coursework, the complete MERN stack assignment workbook under [`FSD_MERN_Assignments`](./FSD_MERN_Assignments), and the standalone final project under [`Campus_Notes_Hub`](./Campus_Notes_Hub).
+
+## Standalone Final Project — Campus Notes Hub
+
+[`Campus_Notes_Hub`](./Campus_Notes_Hub) is the standalone MERN final project, kept separate from the assignment workbook with its own Express/MongoDB backend and React/Vite frontend.
+
+| Item | Link |
+| --- | --- |
+| Project source | [`Campus_Notes_Hub/`](./Campus_Notes_Hub) |
+| Project guide | [`Campus_Notes_Hub/README.md`](./Campus_Notes_Hub/README.md) |
+| Live demo | <https://indusharma211.github.io/FSD_CSE21/> |
+
+Highlights: MongoDB-backed notes CRUD, multi-field search, category filters, sorting, PDF downloads, night mode, toast notifications, loading skeletons, and responsive design.
 
 ## FSD MERN Assignments
 
@@ -16,9 +28,9 @@ See [`FSD_MERN_Assignments/README.md`](./FSD_MERN_Assignments/README.md) for set
 
 ### Live deployment
 
-**Assignment 5 - Campus Notes Hub:** <https://indusharma211.github.io/FSD_CSE21/>
+**Campus Notes Hub (Assignment 5 + standalone project):** <https://indusharma211.github.io/FSD_CSE21/>
 
-The live frontend is deployed automatically with GitHub Actions. It uses a browser-storage demo mode on GitHub Pages; the full Express + MongoDB backend runs locally or can be connected through `VITE_API_URL` after deploying the backend separately.
+The live frontend is deployed automatically with GitHub Actions. It uses a browser-storage demo mode on GitHub Pages; the full Express + MongoDB backend runs locally or can be connected through `VITE_API_URL` after deploying the backend separately. See [`Campus_Notes_Hub/README.md`](./Campus_Notes_Hub/README.md) for the full setup, API, architecture, and deployment guide.
 
 ## Existing coursework
 
