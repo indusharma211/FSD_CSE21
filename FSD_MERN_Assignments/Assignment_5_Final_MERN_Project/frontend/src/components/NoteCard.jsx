@@ -1,4 +1,12 @@
-function NoteCard({ note, downloadUrl, onDelete, deleting }) {
+const CATEGORY_ICONS = {
+  Backend: '⚙️',
+  Frontend: '⚛️',
+  Language: '📜',
+  Database: '🗄️',
+  Other: '📘'
+};
+
+function NoteCard({ note, index = 0, downloadUrl, onDelete, deleting }) {
   const createdLabel = note.createdAt
     ? new Date(note.createdAt).toLocaleDateString(undefined, {
         day: 'numeric',
@@ -8,9 +16,14 @@ function NoteCard({ note, downloadUrl, onDelete, deleting }) {
     : '';
 
   return (
-    <article className="note-card">
+    <article className="note-card" style={{ '--card-index': index }}>
       <div className="note-card-topline">
-        <span className="note-category">{note.category}</span>
+        <span className="note-category">
+          <span className="note-category-icon" aria-hidden="true">
+            {CATEGORY_ICONS[note.category] || CATEGORY_ICONS.Other}
+          </span>
+          {note.category}
+        </span>
         {createdLabel && <span className="note-date">{createdLabel}</span>}
       </div>
 
@@ -29,6 +42,7 @@ function NoteCard({ note, downloadUrl, onDelete, deleting }) {
           className="delete-button"
           onClick={() => onDelete(note)}
           disabled={deleting}
+          aria-label={`Delete ${note.title}`}
         >
           {deleting ? 'Deleting…' : 'Delete'}
         </button>
