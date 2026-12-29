@@ -143,6 +143,21 @@ body {
   font-weight: 600;
 }
 
+.demo-note {
+  margin: 20px 0 0;
+  padding: 11px 14px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  color: #1e3a8a;
+  background: rgba(239, 246, 255, 0.8);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.demo-note strong {
+  font-weight: 800;
+}
+
 .workspace {
   display: grid;
   grid-template-columns: 370px minmax(0, 1fr);

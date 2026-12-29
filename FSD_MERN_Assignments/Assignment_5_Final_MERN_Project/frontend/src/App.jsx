@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AddNoteForm from './components/AddNoteForm.jsx';
 import NoteCard from './components/NoteCard.jsx';
-import { createNote, deleteNote, fetchNotes, getDownloadUrl } from './api/notesApi.js';
+import { IS_DEMO_MODE, createNote, deleteNote, fetchNotes, getDownloadUrl } from './api/notesApi.js';
 import { filterNotes } from './utils/filterNotes.js';
 import './App.css';
 
@@ -85,6 +85,12 @@ function App() {
                 <span>Matching search</span>
               </div>
             </div>
+            {IS_DEMO_MODE && (
+              <p className="demo-note">
+                <strong>Live demo mode:</strong> notes are saved in this browser on GitHub Pages.
+                Run the Express + MongoDB backend locally for database persistence.
+              </p>
+            )}
           </div>
         </section>
 
