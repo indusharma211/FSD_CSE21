@@ -14,6 +14,12 @@ This repository contains my FSD coursework and the complete MERN stack assignmen
 
 See [`FSD_MERN_Assignments/README.md`](./FSD_MERN_Assignments/README.md) for setup commands and an overview of each project.
 
+### Live deployment
+
+**Assignment 5 - Campus Notes Hub:** <https://indusharma211.github.io/FSD_CSE21/>
+
+The live frontend is deployed automatically with GitHub Actions. It uses a browser-storage demo mode on GitHub Pages; the full Express + MongoDB backend runs locally or can be connected through `VITE_API_URL` after deploying the backend separately.
+
 ## Existing coursework
 
 The earlier classroom exercises remain in their original folders:

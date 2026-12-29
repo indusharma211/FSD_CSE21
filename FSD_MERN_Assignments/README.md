@@ -12,6 +12,11 @@ This folder contains the five assignments from the FSD MERN practical workbook, 
 | 4 | FSD Notes Portal | [`Assignment_4_Notes_Portal`](./Assignment_4_Notes_Portal) | Express, React, Vite |
 | 5 | Final MERN Project - Campus Notes Hub | [`Assignment_5_Final_MERN_Project`](./Assignment_5_Final_MERN_Project) | MongoDB, Express, React, Node |
 
+### Live deployment
+
+- **Assignment 5 live frontend (GitHub Pages):** <https://indusharma211.github.io/FSD_CSE21/>
+- GitHub Pages serves a static demo mode with browser storage; the complete Express + MongoDB backend is in `Assignment_5_Final_MERN_Project/backend`.
+
 ## Quick start
 
 Each backend assignment has its own `package.json`:

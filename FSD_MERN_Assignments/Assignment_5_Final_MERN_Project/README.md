@@ -163,27 +163,43 @@ Add screenshots of the running dashboard and API responses here for your college
 3. MongoDB collection showing the saved notes.
 4. Postman or Thunder Client request/response for `POST /api/notes`.
 
-## Deployment
+## Live deployment
 
-The project is deployment-ready but has not been hosted from this local environment.
+The React frontend is deployed automatically to GitHub Pages by the workflow at [`.github/workflows/deploy-assignment-5.yml`](../../../.github/workflows/deploy-assignment-5.yml).
 
-To deploy:
+**Live URL:** <https://indusharma211.github.io/FSD_CSE21/>
+
+### GitHub Pages demo mode
+
+GitHub Pages is a static host, so it cannot run the Node.js/Express process or connect directly to MongoDB. When the frontend is built for GitHub Pages without a `VITE_API_URL`, it automatically switches to demo mode:
+
+- The three sample notes are bundled with the frontend.
+- Add, delete, and search work in the browser.
+- Changes are stored in `localStorage` for that browser.
+- PDF downloads are served from `frontend/public/files/`.
+- A notice is shown in the UI explaining that this is the live demo mode.
+
+The full MERN implementation remains in `backend/`: Express REST API, Mongoose model, MongoDB persistence, validation, and file-download routes. Run it locally with the setup commands above.
+
+### Full-stack deployment with an external backend
+
+To run the frontend against a real hosted database API instead of demo mode:
 
 1. Deploy `backend/` to Render, Railway, or another Node host.
    - Build command: `npm install`
    - Start command: `npm start`
    - Environment variables: `MONGODB_URI`, `PORT`
-2. Deploy `frontend/` to Vercel or Netlify.
+2. Set the GitHub repository variable `VITE_API_URL` to the deployed backend URL, or deploy `frontend/` to Vercel/Netlify with `VITE_API_URL` set and add that backend URL to the host's environment.
    - Build command: `npm run build`
    - Output directory: `dist`
-   - Environment variable: `VITE_API_URL=<your deployed backend URL>`
-3. Add the live frontend URL and backend API URL to this README before final submission.
+3. Re-run the GitHub Pages workflow after updating `VITE_API_URL`.
 
 ## Submission links
 
 - **GitHub repository:** <https://github.com/indusharma211/FSD_CSE21>
 - **Project path:** `FSD_MERN_Assignments/Assignment_5_Final_MERN_Project`
-- **Live deployment:** _Add the deployed frontend URL here after hosting._
+- **Live frontend:** <https://indusharma211.github.io/FSD_CSE21/>
+- **Backend API:** Run locally at `http://localhost:5000` or deploy separately with `MONGODB_URI`
 
 ## Evaluation checklist
 
@@ -191,6 +207,7 @@ To deploy:
 | --- | --- |
 | MERN implementation | React frontend, Express/Node backend, MongoDB through Mongoose |
 | Functionality | List, search, create, delete notes and download PDFs |
-| Deployment | Deployment steps documented; live URL to be added after hosting |
+| Deployment | GitHub Pages workflow deploys the live frontend; full-stack backend deployment steps documented |
 | GitHub | Complete source code and meaningful commit history in this repository |
-| README | Project details, setup, API, tests, and submission links documented |
+| README | Project details, setup, API, tests, live link, and submission links documented |
+| Submission | Repository URL + live frontend URL included |
