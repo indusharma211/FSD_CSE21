@@ -15,7 +15,10 @@ The final project combines the concepts practiced in Assignments 1 to 4 into a s
 - Full CRUD flow for notes: list, search, create, and delete.
 - MongoDB persistence through Mongoose with validation and timestamps.
 - PDF downloads served safely from the backend `files/` directory.
-- Responsive React interface with loading, error, and empty states.
+- Night mode / day mode toggle with saved preference and system-theme fallback.
+- Category filter chips, sort control, live search, and `/` keyboard search shortcut.
+- Toast notifications, animated note cards, loading skeletons, error and empty states.
+- Responsive React interface designed for desktop and mobile.
 - Automatic sample-note seeding when the database is empty.
 - Environment-based configuration for local and deployed environments.
 
@@ -145,7 +148,7 @@ The backend validates the payload, rejects path traversal in `fileName`, and ver
 cd backend
 npm test
 
-# Frontend filter tests
+# Frontend filter and sort tests
 cd frontend
 npm test
 
@@ -177,7 +180,7 @@ GitHub Pages is a static host, so it cannot run the Node.js/Express process or c
 - Add, delete, and search work in the browser.
 - Changes are stored in `localStorage` for that browser.
 - PDF downloads are served from `frontend/public/files/`.
-- A notice is shown in the UI explaining that this is the live demo mode.
+- Night mode, category filters, sorting, search shortcut, and toast notifications work in the static build.
 
 The full MERN implementation remains in `backend/`: Express REST API, Mongoose model, MongoDB persistence, validation, and file-download routes. Run it locally with the setup commands above.
 
