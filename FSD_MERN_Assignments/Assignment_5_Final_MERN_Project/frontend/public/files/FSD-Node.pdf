@@ -1,0 +1,47 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 391 >>
+stream
+BT
+/F1 22 Tf
+72 720 Td
+(FSD Node.js Notes) Tj
+/F1 12 Tf
+0 -36 Td
+(Node.js is a JavaScript runtime built on Chrome V8.) Tj
+0 -18 Td
+(Express simplifies HTTP routing and middleware.) Tj
+0 -18 Td
+(MongoDB stores documents and Mongoose adds schemas.) Tj
+0 -18 Td
+(REST APIs use GET, POST, PUT and DELETE methods.) Tj
+0 -18 Td
+(Environment variables keep configuration out of source code.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000682 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+752
+%%EOF
