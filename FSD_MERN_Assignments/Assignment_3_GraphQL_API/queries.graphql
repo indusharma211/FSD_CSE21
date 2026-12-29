@@ -1,0 +1,37 @@
+# 1. Welcome query
+{
+  hello
+}
+
+# 2. List all students
+{
+  students {
+    id
+    name
+    course
+  }
+}
+
+# 3. Fetch one student by id
+{
+  student(id: "1") {
+    id
+    name
+    course
+  }
+}
+
+# 4. Add a student using the mutation extension
+mutation AddStudent($name: String!, $course: String!) {
+  addStudent(name: $name, course: $course) {
+    id
+    name
+    course
+  }
+}
+
+# Variables for the mutation:
+# {
+#   "name": "Kabir",
+#   "course": "ECE"
+# }
